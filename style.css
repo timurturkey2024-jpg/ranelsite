@@ -214,3 +214,53 @@ a{color:inherit;text-decoration:none}
   .scroll-hint i{animation:hint 2s ease-in-out infinite}
   @keyframes hint{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 }
+
+/* ================= НИЖЕ ПЕРВОГО ЭКРАНА: общий фон и стыки ================= */
+/* плавный переход: низ первого экрана растворяется в цвет страницы */
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(110px,24%,260px);z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(11,11,11,0),rgba(11,11,11,.72) 55%,#0b0b0b);
+}
+main{position:relative;overflow:hidden;
+  background:
+    linear-gradient(to top,#0b0b0b,rgba(11,11,11,0) 240px),
+    radial-gradient(55% 520px at 12% 7%,rgba(255,255,255,.045),transparent 70%),
+    radial-gradient(45% 520px at 92% 30%,rgba(255,255,255,.04),transparent 70%),
+    radial-gradient(60% 560px at 8% 62%,rgba(255,255,255,.04),transparent 70%),
+    radial-gradient(50% 480px at 88% 88%,rgba(255,255,255,.035),transparent 70%),
+    #0b0b0b;
+}
+/* зерно плёнки — продолжение фактуры первого экрана, плавно проявляется сверху */
+main::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.075;
+  background:url(assets/grain.png) 0 0/512px 512px;
+  -webkit-mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 240px),transparent);mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 240px),transparent);
+}
+.section{position:relative;z-index:1}
+/* мазки кисти и «звёзды» — те же элементы, что на первом экране, тише */
+.deco{position:absolute;z-index:0;pointer-events:none;user-select:none}
+.deco--brush{height:auto;opacity:.5;filter:brightness(1.5)}
+.deco--b1{top:11%;left:50%;width:max(1500px,120vw);transform:translateX(-50%) scaleX(-1) rotate(-5deg)}
+.deco--b2{top:74%;left:50%;width:max(1500px,120vw);transform:translateX(-50%) rotate(6deg)}
+.deco--star{width:clamp(120px,16vw,240px);aspect-ratio:1;opacity:.5;filter:blur(1.5px);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ffffff' fill-opacity='.07' d='M50 0C54 30 62 42 100 50C62 58 54 70 50 100C46 70 38 58 0 50C38 42 46 30 50 0Z'/></svg>") center/contain no-repeat}
+.deco--s1{top:30%;right:4%;transform:rotate(12deg)}
+.deco--s2{top:58%;left:2%;transform:rotate(-8deg)}
+.deco--s3{top:90%;right:10%;transform:rotate(20deg) scale(.7)}
+
+/* тонкий разделитель между разделами */
+.section+.section::before{
+  content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:calc(clamp(56px,9vw,110px) / 2);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(255,255,255,.14) 80%,transparent);
+}
+/* карточки заполняют ширину */
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.shots{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.footer{position:relative;z-index:1;margin-top:0;padding-top:34px;background:#0b0b0b;border-top:1px solid rgba(255,255,255,.07)}
+main{padding-bottom:clamp(64px,10vw,120px)}
+@media (max-width:700px){
+  .deco--b1{top:5%;opacity:.42}.deco--b2{top:82%;opacity:.42}
+}
+/* верх фона ниже первого экрана полностью растворяется в цвет страницы — без ступеньки */
+main::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(180px,26vw,300px);z-index:0;pointer-events:none;
+  background:linear-gradient(#0b0b0b,rgba(11,11,11,.7) 40%,rgba(11,11,11,0))}

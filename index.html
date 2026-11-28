@@ -41,7 +41,20 @@
           <path class="tape__body" d="M0 2 L4 0 L96 0 L100 3 L97 8 L100 13 L97 18 L100 24 L97 29 L100 34 L96 36 L4 36 L0 33 L3 27 L0 21 L3 15 L0 9 Z"/>
           <path class="tape__shine" d="M8 9 C 28 4, 46 13, 66 7 M18 27 C 36 31, 58 22, 86 28 M58 15 C 70 19, 80 12, 93 17"/>
         </svg>
-        <img class="heart" src="assets/heart.png" alt="" aria-hidden="true" width="119" height="147">
+        <!-- сердечко: текстурная картинка + маска по траектории росчерка (анимация в script.js) -->
+        <svg class="heart" id="heart" viewBox="0 0 119 147" aria-hidden="true">
+          <defs>
+            <mask id="heartMask" maskUnits="userSpaceOnUse" x="-12" y="-12" width="145" height="175">
+              <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M90 146 L2 38"/>
+                <path d="M2 38 L8 40 C12 30 18 22 28 14 C32 10 36 8 40 9 L46 19 L47 12 L41 1 L50 6 C56 12 63 25 64 38 C64 52 58 68 52 78"/>
+                <path d="M52 78 C62 70 72 62 82 56 C90 51 98 49 106 51 C114 53 117 58 114 64 C112 68 115 72 116 78 C116 85 110 88 104 90 C94 94 84 96 74 100 C55 108 38 118 22 131"/>
+              </g>
+            </mask>
+          </defs>
+          <image class="heart__ink" href="assets/heart-textured.png" width="119" height="147" mask="url(#heartMask)"/>
+          <g class="heart__fx"></g>
+        </svg>
         <img class="chalk chalk--tl" src="assets/chalk.png" alt="" aria-hidden="true" data-depth="14">
         <img class="chalk chalk--br" src="assets/chalk.png" alt="" aria-hidden="true" data-depth="-14">
       </div>

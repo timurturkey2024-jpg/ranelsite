@@ -17,3 +17,101 @@
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// ---------- Сердечко пишется от руки ----------
+(() => {
+  const svg = document.getElementById('heart');
+  if (!svg) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // сразу показываем целиком
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const paths = [...svg.querySelectorAll('mask path')];
+  const fx = svg.querySelector('.heart__fx');
+  const pen = document.createElementNS(NS, 'circle');
+  pen.setAttribute('r', '1.15');
+  pen.style.opacity = '0';
+  fx.appendChild(pen);
+
+  // три росчерка: диагональ → левая доля и правая кромка → правая доля с хвостиком
+  // [длительность мс, пауза после, плавность]
+  const easeIO = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  const easeOut = (t) => 1 - (1 - t) ** 2.2;
+  const strokes = [
+    { ms: 700,  gap: 170, ease: easeOut },
+    { ms: 1650, gap: 140, ease: easeIO },
+    { ms: 1600, gap: 0,   ease: easeIO },
+  ];
+  const lens = paths.map((p) => p.getTotalLength());
+  const specks = [];
+  let raf = 0, token = 0;
+
+  const hide = () => paths.forEach((p, i) => {
+    p.style.strokeDasharray = lens[i];
+    p.style.strokeDashoffset = lens[i];
+  });
+
+  function speck(x, y, now) {
+    const c = document.createElementNS(NS, 'circle');
+    const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.8;
+    const cx = x + Math.cos(a) * r, cy = y + Math.sin(a) * r;
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy);
+    c.setAttribute('r', (0.18 + Math.random() * 0.45).toFixed(2));
+    fx.appendChild(c);
+    specks.push({ c, born: now, life: 700 + Math.random() * 700, vy: 0.004 + Math.random() * 0.01, cy });
+  }
+
+  function play() {
+    cancelAnimationFrame(raf);
+    const my = ++token;
+    specks.splice(0).forEach((s) => s.c.remove());
+    svg.classList.add('is-wet');
+    hide();
+    pen.style.opacity = '0';
+
+    // расписание
+    let t0 = 0;
+    const plan = strokes.map((s, i) => { const o = { ...s, i, start: t0 }; t0 += s.ms + s.gap; return o; });
+    const total = t0;
+    const begin = performance.now();
+    let lastSpeck = 0;
+
+    function frame(now) {
+      if (my !== token) return;
+      const t = now - begin;
+      let penOn = false;
+      for (const s of plan) {
+        const k = Math.min(Math.max((t - s.start) / s.ms, 0), 1);
+        paths[s.i].style.strokeDashoffset = lens[s.i] * (1 - s.ease(k));
+        if (k > 0 && k < 1) {
+          penOn = true;
+          const pt = paths[s.i].getPointAtLength(lens[s.i] * s.ease(k));
+          const x = pt.x + (Math.random() - .5) * .35, y = pt.y + (Math.random() - .5) * .35; // дрожь руки
+          pen.setAttribute('cx', x); pen.setAttribute('cy', y);
+          if (now - lastSpeck > 55) { speck(pt.x, pt.y, now); lastSpeck = now; }
+        }
+      }
+      pen.style.opacity = penOn ? '.9' : '0';
+      for (let i = specks.length - 1; i >= 0; i--) {
+        const s = specks[i], age = (now - s.born) / s.life;
+        if (age >= 1) { s.c.remove(); specks.splice(i, 1); continue; }
+        s.cy += s.vy * 16;
+        s.c.setAttribute('cy', s.cy);
+        s.c.style.opacity = ((1 - age) * .55).toFixed(2);
+      }
+      if (t < total + 100 || specks.length) raf = requestAnimationFrame(frame);
+      if (t >= total) svg.classList.remove('is-wet'); // чернила высыхают
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  hide();
+  setTimeout(play, 1300); // после появления поляроида
+
+  // повтор: клик по поляроиду или когда снова прокрутили к шапке
+  document.querySelector('.polaroid')?.addEventListener('click', play);
+  let seen = true;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !seen) play();
+    seen = e.isIntersecting;
+  }, { threshold: 0.6 }).observe(svg);
+})();

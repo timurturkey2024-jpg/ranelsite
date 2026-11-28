@@ -65,7 +65,10 @@ a{color:inherit;text-decoration:none}
 .tape--bl{left:29.5%;top:84.5%}
 
 /* сердечко */
-.heart{position:absolute;left:61%;top:62.5%;width:17%;height:auto;pointer-events:none}
+.heart{position:absolute;left:61%;top:62.5%;width:17%;height:auto;overflow:visible;pointer-events:none}
+.heart__ink{transition:opacity 1.6s ease}
+.heart.is-wet .heart__ink{opacity:.82}   /* свежие чернила чуть бледнее, потом «высыхают» */
+.heart__fx circle{fill:#161616}
 
 /* мел */
 .chalk{position:absolute;width:14%;height:auto;transition:transform .15s linear;pointer-events:none}
@@ -95,11 +98,9 @@ a{color:inherit;text-decoration:none}
   .polaroid{animation:pop .9s cubic-bezier(.2,.9,.25,1.1) both}
   .wordmark svg{animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
   .nav{animation:fade .8s .3s both}
-  .heart{clip-path:inset(0 100% 0 0);animation:reveal 1.2s 1s ease forwards}
   @keyframes pop{from{opacity:0;transform:rotate(-12deg) translateY(40px) scale(.92)}}
   @keyframes rise{from{opacity:0;transform:translateY(40px)}}
   @keyframes fade{from{opacity:0}}
-  @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
 }
 
 /* ================= СЕКЦИИ ================= */

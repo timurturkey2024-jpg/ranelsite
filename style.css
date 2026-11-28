@@ -17,19 +17,23 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:5
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
 
-/* ================= HERO ================= */
+/* ================= HERO =================
+   Всё в шапке масштабируется от --W — ширины картинки-поляроида.
+   Пропорции сняты с макета. */
 .hero{
-  --W:clamp(300px,min(62vw,67vh),720px); /* ширина картинки-поляроида */
+  --W:min(55vw,92svh);
+  --cy:41%;                       /* вертикальный центр поляроида */
   position:relative;isolation:isolate;overflow:hidden;
-  min-height:100vh;min-height:100svh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:clamp(80px,12vh,120px) var(--gutter) clamp(20px,4vh,48px);
+  height:100vh;height:100svh;min-height:520px;
   background:#0b0b0b url(assets/bg.jpg) center/cover no-repeat;
 }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* мазок кисти */
 .brush{
-  position:absolute;z-index:0;left:50%;top:40%;
-  width:max(100%,900px);transform:translateX(-50%);
+  position:absolute;z-index:0;left:50%;top:calc(var(--cy) + 4%);
+  width:max(104%,900px);transform:translate(-50%,-50%);
+  filter:brightness(1.45);
   pointer-events:none;user-select:none;
 }
 
@@ -37,63 +41,66 @@ a{color:inherit;text-decoration:none}
 .nav{
   position:absolute;top:0;left:0;right:0;z-index:10;
   display:flex;justify-content:space-between;
-  padding:clamp(20px,4.5vh,44px) var(--gutter);
+  padding:9.5svh 7.5vw 0 6vw;
 }
 .nav a{
   display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.01em;
-  font-size:clamp(11px,1.45vw,19px);line-height:1.25;
+  font-size:clamp(11px,min(2.05vw,3.15svh),34px);line-height:1.38;
   transition:opacity .2s,transform .2s;
 }
 .nav a:hover,.nav a:focus-visible{opacity:.6;transform:translateX(3px);outline:none}
 
 /* поляроид */
-.stage{position:relative;z-index:2;display:flex;justify-content:center;
-  margin-bottom:calc(var(--W) * -.13)}
-.polaroid{position:relative;width:var(--W);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage{position:absolute;z-index:2;left:50%;top:var(--cy);width:var(--W);transform:translate(-50%,-50%)}
+.polaroid{position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .polaroid:hover{transform:rotate(-2deg) scale(1.02)}
 .polaroid__img{display:block;width:100%;height:auto;user-select:none}
 
-/* скотч (центры — на углах рамки) */
-.tape{
-  position:absolute;width:21%;height:5.2%;
-  background:rgba(235,235,225,.3);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 1px 3px rgba(0,0,0,.3);
-  transform:translate(-50%,-50%) rotate(40deg);
-}
-.tape--tr{left:70%;top:14.8%}
-.tape--bl{left:30.5%;top:85.5%}
+/* скотч */
+.tape{position:absolute;width:18%;transform:translate(-50%,-50%) rotate(38deg);overflow:visible;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.tape__body{fill:rgba(235,235,228,.07);stroke:rgba(255,255,255,.24);stroke-width:.6}
+.tape__shine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.1;stroke-linecap:round}
+.tape--tr{left:70.5%;top:15%}
+.tape--bl{left:29.5%;top:84.5%}
 
 /* сердечко */
-.heart{position:absolute;left:61%;top:67%;width:19%;transform:rotate(-9deg);
-  fill:none;stroke:#0d0d0d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.heart path{stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.8s .9s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+.heart{position:absolute;left:61%;top:62.5%;width:17%;height:auto;pointer-events:none}
 
 /* мел */
-.chalk{position:absolute;width:13%;height:auto;transition:transform .15s linear;pointer-events:none}
-.chalk--tl{left:2%;top:15%}
-.chalk--br{left:83%;top:76%;transform:scaleX(-1) rotate(8deg)}
+.chalk{position:absolute;width:14%;height:auto;transition:transform .15s linear;pointer-events:none}
+.chalk--tl{left:1%;top:10.5%}
+.chalk--br{left:82.5%;top:72.5%;transform:scaleX(-1) rotate(8deg)}
 
 /* имя */
 .wordmark{
-  position:relative;z-index:3;line-height:.9;text-align:center;
-  font-weight:900;text-transform:uppercase;
-  font-size:clamp(44px,min(14.6vw,19vh),200px);letter-spacing:-.045em;
-  padding-bottom:.08em;
+  position:absolute;z-index:3;left:50%;bottom:12%;
+  width:min(calc(var(--W) * .98),88vw);transform:translateX(-50%);
+  margin:0;line-height:0;
 }
-.wordmark span{display:inline-block;transform:scaleX(1.12);transform-origin:center}
+.wordmark svg{display:block;width:100%;height:auto;fill:var(--ink)}
+
+/* телефон / портретная ориентация */
+@media (max-aspect-ratio:1/1){
+  .hero{--W:min(118vw,64svh);--cy:43%}
+  .nav{padding:7svh var(--gutter) 0}
+  .nav a{font-size:clamp(11px,3.4vw,16px)}
+  .wordmark{bottom:max(14%,calc(57% - var(--W) * .62))}
+  .chalk--tl{left:10%;top:8%}
+  .chalk--br{left:77%;top:73%}
+}
 
 /* появление */
 @media (prefers-reduced-motion:no-preference){
   .polaroid{animation:pop .9s cubic-bezier(.2,.9,.25,1.1) both}
-  .wordmark span{animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
+  .wordmark svg{animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
   .nav{animation:fade .8s .3s both}
+  .heart{clip-path:inset(0 100% 0 0);animation:reveal 1.2s 1s ease forwards}
   @keyframes pop{from{opacity:0;transform:rotate(-12deg) translateY(40px) scale(.92)}}
-  @keyframes rise{from{opacity:0;transform:scaleX(1.12) translateY(40px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}}
   @keyframes fade{from{opacity:0}}
+  @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
 }
-@media (prefers-reduced-motion:reduce){.heart path{animation:none;stroke-dashoffset:0}}
 
 /* ================= СЕКЦИИ ================= */
 .section{max-width:1100px;margin:0 auto;padding:clamp(56px,9vw,110px) var(--gutter) 0}

@@ -10,7 +10,7 @@
       const y = (e.clientY - r.top) / r.height - 0.5;
       bits.forEach((el) => {
         const d = +el.dataset.depth || 10;
-        el.style.transform = `translate(${x * d}px, ${y * d}px)`;
+        el.style.translate = `${x * d}px ${y * d}px`;
       });
     });
   }

@@ -11,6 +11,22 @@
 </head>
 <body>
 
+  <!-- мобильное меню: кнопка + полноэкранная панель (на десктопе скрыто) -->
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn__label" data-open="Меню" data-close="Закрыть">Меню</span>
+    <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="mmenu" id="menu" aria-label="Меню" aria-hidden="true" inert>
+    <ul class="mmenu__list">
+      <li><a href="#music"><small>01</small>Музыка</a></li>
+      <li><a href="#concerts"><small>02</small>Концерты</a></li>
+      <li><a href="#about"><small>03</small>Об артисте</a></li>
+      <li><a href="#socials"><small>04</small>Соцсети</a></li>
+    </ul>
+    <img class="mmenu__chalk" src="assets/chalk.png" alt="" aria-hidden="true">
+    <p class="mmenu__name">Ранель</p>
+  </nav>
+
   <!-- ============ HERO ============ -->
   <header class="hero" id="top">
 

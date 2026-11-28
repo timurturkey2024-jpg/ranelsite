@@ -98,3 +98,22 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     seen = e.isIntersecting;
   }, { threshold: 0.6 }).observe(svg);
 })();
+
+// ---------- Мобильное меню ----------
+(() => {
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  if (!btn || !menu) return;
+  const label = btn.querySelector('.menu-btn__label');
+  const set = (open) => {
+    document.documentElement.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-hidden', !open);
+    menu.inert = !open;
+    label.textContent = open ? label.dataset.close : label.dataset.open;
+  };
+  btn.addEventListener('click', () => set(!document.documentElement.classList.contains('menu-open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  // повернули телефон / расширили окно — закрываем
+  matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', () => set(false));
+})();

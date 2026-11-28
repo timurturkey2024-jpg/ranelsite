@@ -19,23 +19,19 @@ a{color:inherit;text-decoration:none}
 
 /* ================= HERO ================= */
 .hero{
+  --W:clamp(300px,min(62vw,67vh),720px); /* ширина картинки-поляроида */
   position:relative;isolation:isolate;overflow:hidden;
   min-height:100vh;min-height:100svh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:clamp(88px,13vh,130px) var(--gutter) clamp(20px,4vh,48px);
-  background:
-    radial-gradient(60% 50% at 50% 38%,#1b1b1b 0%,transparent 70%),
-    radial-gradient(40% 40% at 8% 20%,#161616 0%,transparent 70%),
-    var(--bg);
+  padding:clamp(80px,12vh,120px) var(--gutter) clamp(20px,4vh,48px);
+  background:#0b0b0b url(assets/bg.jpg) center/cover no-repeat;
 }
-/* зерно плёнки */
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* мазок кисти */
+.brush{
+  position:absolute;z-index:0;left:50%;top:40%;
+  width:max(100%,900px);transform:translateX(-50%);
+  pointer-events:none;user-select:none;
 }
-.hero__bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.brush{fill:none;stroke:var(--brush);stroke-width:64;stroke-linecap:round}
-.star{fill:rgba(255,255,255,.05)}
 
 /* навигация */
 .nav{
@@ -48,50 +44,40 @@ a{color:inherit;text-decoration:none}
   font-size:clamp(11px,1.45vw,19px);line-height:1.25;
   transition:opacity .2s,transform .2s;
 }
-.nav__col--right{text-align:left}
 .nav a:hover,.nav a:focus-visible{opacity:.6;transform:translateX(3px);outline:none}
 
-/* сцена с поляроидом */
+/* поляроид */
 .stage{position:relative;z-index:2;display:flex;justify-content:center;
-  margin-bottom:clamp(14px,3.2vh,36px)}
-.polaroid{
-  margin:0;
-  position:relative;
-  width:clamp(220px,min(27vw,40vh),360px);
-  background:#f4f3ef;
-  padding:5.5% 5.5% 20%;
-  transform:rotate(-9deg);
-  box-shadow:0 30px 60px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5);
-  transition:transform .5s cubic-bezier(.2,.8,.2,1);
-}
-.polaroid:hover{transform:rotate(-5deg) scale(1.02)}
-.polaroid img{display:block;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  margin-bottom:calc(var(--W) * -.13)}
+.polaroid{position:relative;width:var(--W);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.polaroid:hover{transform:rotate(-2deg) scale(1.02)}
+.polaroid__img{display:block;width:100%;height:auto;user-select:none}
 
-/* скотч */
+/* скотч (центры — на углах рамки) */
 .tape{
-  position:absolute;width:34%;height:9%;
-  background:rgba(235,235,225,.28);
-  border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(1px);
-  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  position:absolute;width:21%;height:5.2%;
+  background:rgba(235,235,225,.3);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 1px 3px rgba(0,0,0,.3);
+  transform:translate(-50%,-50%) rotate(40deg);
 }
-.tape--tr{top:-3%;right:-9%;transform:rotate(38deg)}
-.tape--bl{bottom:-1%;left:-11%;transform:rotate(38deg)}
+.tape--tr{left:70%;top:14.8%}
+.tape--bl{left:30.5%;top:85.5%}
 
 /* сердечко */
-.heart{position:absolute;right:4%;bottom:2%;width:42%;fill:none;stroke:#0d0d0d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heart{position:absolute;left:61%;top:67%;width:19%;transform:rotate(-9deg);
+  fill:none;stroke:#0d0d0d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .heart path{stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.8s .9s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* мел */
-.chalk{position:absolute;width:clamp(44px,6vw,82px);fill:none;stroke:#f4f1ea;stroke-width:4.5;stroke-linecap:round;
-  transition:transform .15s linear;z-index:3}
-.chalk--tl{top:2%;left:calc(50% - clamp(220px,min(27vw,40vh),360px) * .95)}
-.chalk--br{bottom:-2%;right:calc(50% - clamp(220px,min(27vw,40vh),360px) * 1.05)}
+.chalk{position:absolute;width:13%;height:auto;transition:transform .15s linear;pointer-events:none}
+.chalk--tl{left:2%;top:15%}
+.chalk--br{left:83%;top:76%;transform:scaleX(-1) rotate(8deg)}
 
 /* имя */
 .wordmark{
-  position:relative;z-index:2;line-height:.9;text-align:center;
+  position:relative;z-index:3;line-height:.9;text-align:center;
   font-weight:900;text-transform:uppercase;
   font-size:clamp(44px,min(14.6vw,19vh),200px);letter-spacing:-.045em;
   padding-bottom:.08em;
@@ -103,7 +89,7 @@ a{color:inherit;text-decoration:none}
   .polaroid{animation:pop .9s cubic-bezier(.2,.9,.25,1.1) both}
   .wordmark span{animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
   .nav{animation:fade .8s .3s both}
-  @keyframes pop{from{opacity:0;transform:rotate(-20deg) translateY(40px) scale(.9)}}
+  @keyframes pop{from{opacity:0;transform:rotate(-12deg) translateY(40px) scale(.92)}}
   @keyframes rise{from{opacity:0;transform:scaleX(1.12) translateY(40px)}}
   @keyframes fade{from{opacity:0}}
 }
@@ -131,5 +117,4 @@ a{color:inherit;text-decoration:none}
 @media (max-width:560px){
   .event{grid-template-columns:70px 1fr;}
   .event .btn{grid-column:1/-1}
-  .tape--tr{right:-12%}
 }

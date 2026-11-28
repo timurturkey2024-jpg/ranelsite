@@ -21,11 +21,11 @@ a{color:inherit;text-decoration:none}
    Всё в шапке масштабируется от --W — ширины картинки-поляроида.
    Пропорции сняты с макета. */
 .hero{
-  --W:min(55vw,92svh);
-  --cy:41%;                       /* вертикальный центр поляроида */
+  --W:min(48vw,80svh);
+  --cy:45%;                       /* вертикальный центр поляроида */
   position:relative;isolation:isolate;overflow:hidden;
   height:100vh;height:100svh;min-height:520px;
-  background:#0b0b0b url(assets/bg.jpg) center/cover no-repeat;
+  background:#0b0b0b url(assets/bg.webp) center/cover no-repeat;
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -52,15 +52,12 @@ a{color:inherit;text-decoration:none}
 
 /* поляроид */
 .stage{position:absolute;z-index:2;left:50%;top:var(--cy);width:var(--W);transform:translate(-50%,-50%)}
-.polaroid{position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.polaroid:hover{transform:rotate(-2deg) scale(1.02)}
+.polaroid{position:relative}
 .polaroid__img{display:block;width:100%;height:auto;user-select:none}
 
-/* скотч */
-.tape{position:absolute;width:18%;transform:translate(-50%,-50%) rotate(38deg);overflow:visible;
-  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
-.tape__body{fill:rgba(235,235,228,.07);stroke:rgba(255,255,255,.24);stroke-width:.6}
-.tape__shine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.1;stroke-linecap:round}
+/* скотч (центры — на углах рамки) */
+.tape{position:absolute;width:22%;height:auto;transform:translate(-50%,-50%) rotate(38deg);
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35));pointer-events:none;user-select:none}
 .tape--tr{left:70.5%;top:15%}
 .tape--bl{left:29.5%;top:84.5%}
 
@@ -71,7 +68,7 @@ a{color:inherit;text-decoration:none}
 .heart__fx circle{fill:#161616}
 
 /* мел */
-.chalk{position:absolute;width:14%;height:auto;transition:transform .15s linear;pointer-events:none}
+.chalk{position:absolute;width:14%;height:auto;pointer-events:none;user-select:none}
 .chalk--tl{left:1%;top:10.5%}
 .chalk--br{left:82.5%;top:72.5%;transform:rotate(180deg)}   /* зеркально верхней: поворот на 180° */
 
@@ -85,10 +82,10 @@ a{color:inherit;text-decoration:none}
 
 /* телефон / портретная ориентация */
 @media (max-aspect-ratio:1/1){
-  .hero{--W:min(118vw,64svh);--cy:43%}
+  .hero{--W:min(104vw,56svh);--cy:47%}
   .nav{padding:7svh var(--gutter) 0}
   .nav a{font-size:clamp(11px,3.4vw,16px)}
-  .wordmark{bottom:max(14%,calc(57% - var(--W) * .62))}
+  .wordmark{bottom:auto;top:calc(var(--cy) + var(--W) * .44 + 2.5svh)}
   .chalk--tl{left:10%;top:8%}
   .chalk--br{left:77%;top:73%}
 }

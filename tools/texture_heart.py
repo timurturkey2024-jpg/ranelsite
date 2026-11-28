@@ -1,9 +1,9 @@
-"""Делает «рукописную» фактуру для сердечка: assets/heart.png -> assets/heart-textured.png
+"""Делает «рукописную» фактуру для сердечка: assets/src/heart_4x.png -> assets/heart-textured.png
 (шершавые края, зерно, неравномерная плотность чернил). Запуск: python3 tools/texture_heart.py"""
 from PIL import Image, ImageFilter
 import numpy as np
 
-K = 4                       # во сколько раз увеличиваем
+K = 1                       # исходник уже увеличен нейросетью (4x), доп. ресайз не нужен
 rng = np.random.default_rng(7)
 
 def noise(h, w, cell):
@@ -13,9 +13,9 @@ def noise(h, w, cell):
         ((w // cell + 3) * cell, (h // cell + 3) * cell), Image.BICUBIC)
     return np.asarray(im, dtype='float32')[:h, :w] / 255
 
-src = Image.open('assets/heart.png').convert('RGBA')
+src = Image.open('assets/src/heart_4x.png').convert('RGBA')
 W, H = src.width * K, src.height * K
-A = src.getchannel('A').resize((W, H), Image.LANCZOS).filter(ImageFilter.MaxFilter(7))  # утолщаем штрих
+A = src.getchannel('A').resize((W, H), Image.LANCZOS).filter(ImageFilter.MaxFilter(3))  # чуть утолщаем штрих
 a = np.asarray(A, dtype='float32') / 255
 
 # 1) шершавые края: смещаем пиксели низкочастотным + мелким шумом

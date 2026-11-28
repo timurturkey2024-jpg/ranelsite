@@ -1,42 +1,40 @@
-"""Собирает assets/polaroid.webp: фото (assets/src/photo.png) вставляется
-в окошко пустого поляроида (assets/src/polaroid-blank.webp).
-Чтобы поменять фото — положи новое на место assets/src/photo.png
-(тот же наклон ~10° против часовой) и запусти:  python3 tools/build_polaroid.py
-"""
-from PIL import Image, ImageFilter
+"""Собирает assets/polaroid.webp: фото вставляется в окошко пустого поляроида.
+Работает в двойном разрешении: нужны assets/src/photo_2x.png и polaroid-blank_2x.png
+(их делает tools/upscale.py из photo.png и polaroid-blank.webp).
+Края окошка — мягкая (антиалиасная) маска по яркости, без порога, поэтому без «ступенек».
+Чтобы поменять фото: положи новое в assets/src/photo.png (наклон ~10° против часовой),
+запусти tools/upscale.py, затем  python3 tools/build_polaroid.py"""
+from PIL import Image
 import numpy as np
 
-# центр фото внутри photo.png и центр окошка в polaroid-blank.webp (в пикселях)
-PHOTO_CENTER = (204, 212)
-WINDOW_CENTER = (328.3, 305.9)
-SCALE = 1.0
+K = 2                                   # рабочий масштаб относительно исходников
+PHOTO_CENTER = (204 * K, 212 * K)       # центр фото внутри photo_2x.png
+WINDOW_CENTER = (328.3 * K, 305.9 * K)  # центр окошка в polaroid-blank_2x.png
 
-base = Image.open('assets/src/polaroid-blank.webp').convert('RGBA')
-photo = Image.open('assets/src/photo.png').convert('RGBA')
+base = Image.open('assets/src/polaroid-blank_2x.png').convert('RGBA')
+sr = Image.open('assets/src/photo_2x.png').convert('RGBA')
+plain = Image.open('assets/src/photo.png').convert('RGBA').resize(sr.size, Image.LANCZOS)
+# 65% нейросеть + 35% обычный ресайз: чётко, но без «пластикового» лица
+photo = Image.blend(sr, plain, .35)
+photo.putalpha(sr.getchannel('A'))
 
-# маска окошка = тёмная непрозрачная область, чуть расширенная
-arr = np.array(base).astype(int)
-lum = arr[..., :3].sum(2) / 3
-mask = Image.fromarray((((lum < 60) & (arr[..., 3] > 250)) * 255).astype('uint8'))
-mask = mask.filter(ImageFilter.MaxFilter(5))
-
-if SCALE != 1.0:
-    photo = photo.resize((round(photo.width * SCALE), round(photo.height * SCALE)), Image.LANCZOS)
-ox = round(WINDOW_CENTER[0] - PHOTO_CENTER[0] * SCALE)
-oy = round(WINDOW_CENTER[1] - PHOTO_CENTER[1] * SCALE)
-layer = Image.new('RGBA', base.size, (0, 0, 0, 0))
+ox = round(WINDOW_CENTER[0] - PHOTO_CENTER[0]); oy = round(WINDOW_CENTER[1] - PHOTO_CENTER[1])
+layer = Image.new('RGBA', base.size, (0, 0, 0, 255))          # чёрное окошко как было
 layer.alpha_composite(photo, (max(ox, 0), max(oy, 0)), (max(-ox, 0), max(-oy, 0)))
-layer.putalpha(Image.fromarray(np.minimum(np.array(layer.getchannel('A')), np.array(mask))))
-base.alpha_composite(layer)
 
-# холст с центром в центре рамки, тень на краях плавно гасим
-cx, cy, hw, hh = 335.5, 338.5, 340, 345
-out = Image.new('RGBA', (2 * hw, 2 * hh), (0, 0, 0, 0))
-out.paste(base, (round(hw - cx), round(hh - cy)))
-a = np.array(out.getchannel('A')).astype(float)
+b = np.asarray(base).astype('float32'); l = np.asarray(layer).astype('float32')
+lum = b[..., :3].mean(2)
+a = np.clip((210 - lum) / 190, 0, 1)[..., None]               # 1 в окошке, 0 на белой рамке, плавно на краю
+rgb = b[..., :3] * (1 - a) + l[..., :3] * a
+out = Image.fromarray(np.dstack([rgb, b[..., 3]]).clip(0, 255).astype('uint8'), 'RGBA')
+
+# холст с центром в центре рамки; тень по краям плавно гасим
+cx, cy, hw, hh = 335.5 * K, 338.5 * K, 340 * K, 345 * K
+canvas = Image.new('RGBA', (2 * hw, 2 * hh), (0, 0, 0, 0))
+canvas.paste(out, (round(hw - cx), round(hh - cy)))
+al = np.asarray(canvas.getchannel('A')).astype('float32')
 yy, xx = np.mgrid[0:2 * hh, 0:2 * hw]
 edge = np.minimum.reduce([xx, 2 * hw - 1 - xx, yy, 2 * hh - 1 - yy])
-a *= np.clip(edge / 90, 0, 1)
-out.putalpha(Image.fromarray(a.astype('uint8')))
-out.save('assets/polaroid.webp', quality=92)
-print(out.size)
+canvas.putalpha(Image.fromarray((al * np.clip(edge / (90 * K), 0, 1)).astype('uint8')))
+canvas.save('assets/polaroid.webp', quality=93, method=6)
+print(canvas.size)

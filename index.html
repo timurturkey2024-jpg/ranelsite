@@ -32,15 +32,9 @@
     <!-- поляроид (фото уже вставлено, см. tools/build_polaroid.py) -->
     <div class="stage">
       <div class="polaroid">
-        <img class="polaroid__img" src="assets/polaroid.webp" alt="Ранель" width="680" height="690">
-        <svg class="tape tape--tr" viewBox="0 0 100 36" aria-hidden="true">
-          <path class="tape__body" d="M0 2 L4 0 L96 0 L100 3 L97 8 L100 13 L97 18 L100 24 L97 29 L100 34 L96 36 L4 36 L0 33 L3 27 L0 21 L3 15 L0 9 Z"/>
-          <path class="tape__shine" d="M8 9 C 28 4, 46 13, 66 7 M18 27 C 36 31, 58 22, 86 28 M58 15 C 70 19, 80 12, 93 17"/>
-        </svg>
-        <svg class="tape tape--bl" viewBox="0 0 100 36" aria-hidden="true">
-          <path class="tape__body" d="M0 2 L4 0 L96 0 L100 3 L97 8 L100 13 L97 18 L100 24 L97 29 L100 34 L96 36 L4 36 L0 33 L3 27 L0 21 L3 15 L0 9 Z"/>
-          <path class="tape__shine" d="M8 9 C 28 4, 46 13, 66 7 M18 27 C 36 31, 58 22, 86 28 M58 15 C 70 19, 80 12, 93 17"/>
-        </svg>
+        <img class="polaroid__img" src="assets/polaroid.webp" alt="Ранель" width="1360" height="1380">
+        <img class="tape tape--tr" src="assets/tape.png" alt="" aria-hidden="true" width="720" height="210">
+        <img class="tape tape--bl" src="assets/tape.png" alt="" aria-hidden="true" width="720" height="210">
         <!-- сердечко: текстурная картинка + маска по траектории росчерка (анимация в script.js) -->
         <svg class="heart" id="heart" viewBox="0 0 119 147" aria-hidden="true">
           <defs>
@@ -55,8 +49,8 @@
           <image class="heart__ink" href="assets/heart-textured.png" width="119" height="147" mask="url(#heartMask)"/>
           <g class="heart__fx"></g>
         </svg>
-        <img class="chalk chalk--tl" src="assets/chalk.png" alt="" aria-hidden="true" data-depth="14">
-        <img class="chalk chalk--br" src="assets/chalk.png" alt="" aria-hidden="true" data-depth="-14">
+        <img class="chalk chalk--tl" src="assets/chalk.png" alt="" aria-hidden="true">
+        <img class="chalk chalk--br" src="assets/chalk.png" alt="" aria-hidden="true">
       </div>
     </div>
 

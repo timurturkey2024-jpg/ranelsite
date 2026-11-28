@@ -302,34 +302,47 @@ main::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(180px
   .soc,.soc__avatar,.soc__star,.soc__name,.soc__net::after,.soc__arrow{transition:none!important}
 }
 
-/* ================= ОБ АРТИСТЕ: кадры на бечёвке ================= */
-.hang{--sagmax:50px;position:relative;margin-top:clamp(44px,7vw,84px);padding-bottom:calc(var(--sagmax) + 30px)}
-.hang__string{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
-.hang__string .twine{fill:none;stroke:#cdbd9a;stroke-width:2.2;stroke-linecap:round}
-.hang__string .twine--twist{stroke:#6f6450;stroke-width:1.2;stroke-dasharray:2.5 3.5;opacity:.85}
-.hang__string .nail{fill:#8d8f93;stroke:#2a2a2c;stroke-width:1}
-.hang__list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(10px,2.4vw,28px);row-gap:calc(var(--sagmax) + clamp(34px,5vw,60px));position:relative;z-index:2}
-.hang__item{--sag:0px;display:flex;justify-content:center;padding-top:8px;transform:translateY(var(--sag))}
-.hang__drop{width:calc(var(--s,1) * 88%);transform-origin:50% 0}
-.hang__swing{position:relative;transform-origin:50% 10px;transform:rotate(var(--r))}
-.hang__photo{margin:0;background:#efece4;padding:clamp(5px,.9vw,9px);box-shadow:0 18px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.45)}
-.hang__photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#1d1d1d}
-/* прищепка */
-.hang__pin{position:absolute;z-index:3;left:50%;top:-12px;width:15px;height:42px;margin-left:-7px;border-radius:4px 4px 6px 6px;
-  background:linear-gradient(90deg,#a9803f,#d9b16f 42%,#b88a4c 60%,#94692f);box-shadow:0 3px 5px rgba(0,0,0,.5)}
-.hang__pin::before{content:"";position:absolute;left:50%;top:15px;width:2px;height:24px;margin-left:-1px;background:rgba(0,0,0,.38)}
-.hang__pin::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:13px;height:5px;border-radius:2px;background:linear-gradient(#b9bcc1,#6d7075)}
+/* ================= ОБ АРТИСТЕ: кадры на бечёвке (листается) ================= */
+.hang{position:relative;margin-top:clamp(28px,4vw,48px)}
+.hang__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;
+  scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.hang__scroller::-webkit-scrollbar{display:none}
+.hang__scroller.drag{cursor:grabbing;scroll-snap-type:none}
+.hang__scroller:focus-visible{outline:1px solid rgba(241,238,231,.4);outline-offset:4px}
+.hang__track{position:relative;width:max-content;padding:30px 48px 34px}
+.hang__string{position:absolute;left:0;top:0;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.hang__list{display:flex;gap:clamp(34px,4.6vw,64px);position:relative;z-index:2}
+.hang__item{width:clamp(150px,17vw,210px);flex:0 0 auto;scroll-snap-align:center;padding-top:var(--sag,0px)}
+.hang__swing{position:relative;transform-origin:50% 0;transform:rotate(var(--r))}
+.hang__photo{margin:0;background:#efece4;padding:clamp(5px,.7vw,8px) clamp(5px,.7vw,8px) clamp(16px,2vw,24px);
+  box-shadow:0 14px 24px rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.45);user-select:none}
+.hang__photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#1d1d1d;pointer-events:none}
+/* кусок скотча поверх нити и верхнего края фото */
+.hang__tape{position:absolute;z-index:3;left:50%;top:-11px;width:58%;height:auto;transform:translateX(-50%) rotate(var(--t));
+  filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.35));pointer-events:none;user-select:none}
 
-/* появление один раз при показе + лёгкое покачивание */
-@media (prefers-reduced-motion:no-preference){
-  .hang:not(.in) .hang__drop{opacity:0;transform:translateY(-22px) rotate(-7deg) scale(.96)}
-  .hang.in .hang__drop{opacity:1;transition:transform 1s cubic-bezier(.34,1.45,.5,1),opacity .6s;transition-delay:calc(var(--i) * .13s)}
-  .hang.in .hang__swing{animation:sway 7s ease-in-out infinite alternate;animation-delay:var(--d)}
-  @keyframes sway{from{transform:rotate(calc(var(--r) - 1.1deg))}to{transform:rotate(calc(var(--r) + 1.1deg))}}
+/* бечёвка: крученая верёвка из нескольких штрихов */
+.hang__string .rope-shadow{fill:none;stroke:rgba(0,0,0,.45);stroke-width:5;stroke-linecap:round;transform:translateY(5px);filter:blur(2.5px)}
+.hang__string .rope{fill:none;stroke:#b89a68;stroke-width:4.6;stroke-linecap:round}
+.hang__string .rope-twist{fill:none;stroke:#5a4528;stroke-width:4.6;stroke-dasharray:1.6 3;opacity:.7}
+.hang__string .rope-hi{fill:none;stroke:#f0deb0;stroke-width:1.3;stroke-dasharray:1.8 2.1;opacity:.8;transform:translateY(-1px)}
+
+/* стрелки (только где есть мышь) */
+.hang__nav{display:none}
+@media (hover:hover) and (pointer:fine){
+  .hang__nav{display:grid;place-items:center;position:absolute;z-index:5;top:42%;width:42px;height:42px;border-radius:50%;
+    border:1.5px solid var(--ink);background:rgba(11,11,11,.75);color:var(--ink);font:500 22px/1 var(--font);cursor:pointer;
+    transition:background .2s,color .2s,opacity .2s}
+  .hang__nav:hover{background:var(--ink);color:#0b0b0b}
+  .hang__nav--prev{left:-8px}.hang__nav--next{right:-8px}
+  .hang__nav[disabled]{opacity:0;pointer-events:none}
 }
-@media (max-width:700px){
-  .hang__list{grid-template-columns:repeat(2,1fr)}
-  .hang__item{padding-top:6px}
-  .hang__pin{width:12px;height:34px;margin-left:-6px;top:-10px}
-  .hang__pin::before{top:12px;height:19px}.hang__pin::after{top:10px;height:4px}
+
+@media (prefers-reduced-motion:no-preference){
+  .hang:not(.in) .hang__drop{opacity:0;transform:translateY(-18px) rotate(-6deg)}
+  .hang.in .hang__drop{transition:transform .9s cubic-bezier(.34,1.45,.5,1),opacity .5s;transition-delay:calc(var(--i) * .1s)}
+  .hang.in .hang__swing{animation:sway 7s ease-in-out infinite alternate;animation-delay:var(--d)}
+  @keyframes sway{from{transform:rotate(calc(var(--r) - 1deg))}to{transform:rotate(calc(var(--r) + 1deg))}}
 }

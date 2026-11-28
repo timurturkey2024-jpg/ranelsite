@@ -132,47 +132,53 @@
       <!-- TODO: написать пару абзацев про Ранеля -->
       <p class="about">Здесь будет рассказ про Ранеля: как начал петь, о чём его песни, что дальше.</p>
 
-      <!-- кадры на бечёвке; бечёвка рисуется в script.js по рядам -->
+      <!-- кадры на бечёвке: один ряд, листается; нить рисуется в script.js -->
       <div class="hang" id="hang">
-        <svg class="hang__string" aria-hidden="true"></svg>
-        <ul class="hang__list">
-          <li class="hang__item" style="--r:-4deg;--s:1.0;--i:0;--d:-0.0s">
+        <div class="hang__scroller" tabindex="0" aria-label="Фото Ранеля, листайте вбок">
+          <div class="hang__track">
+            <svg class="hang__string" aria-hidden="true"></svg>
+            <ul class="hang__list">
+          <li class="hang__item" style="--r:-4deg;--t:-6deg;--i:0;--d:-0.0s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/red-chair.webp" alt="Ранель сидит на стуле на красном фоне" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/red-chair.webp" alt="Ранель сидит на стуле на красном фоне" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-          <li class="hang__item" style="--r:3deg;--s:0.94;--i:1;--d:-1.3s">
+          <li class="hang__item" style="--r:3deg;--t:5deg;--i:1;--d:-1.3s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/portrait-dark.webp" alt="Портрет Ранеля вполоборота на тёмном фоне" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/portrait-dark.webp" alt="Портрет Ранеля вполоборота на тёмном фоне" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-          <li class="hang__item" style="--r:-2.5deg;--s:1.04;--i:2;--d:-2.6s">
+          <li class="hang__item" style="--r:-2.5deg;--t:-3deg;--i:2;--d:-2.6s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/sofa.webp" alt="Ранель сидит на диване" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/sofa.webp" alt="Ранель сидит на диване" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-          <li class="hang__item" style="--r:3deg;--s:1.02;--i:3;--d:-3.9s">
+          <li class="hang__item" style="--r:3.5deg;--t:7deg;--i:3;--d:-3.9s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/studio-light.webp" alt="Ранель в студии у света" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/studio-light.webp" alt="Ранель в студии у света" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-          <li class="hang__item" style="--r:-3deg;--s:0.94;--i:4;--d:-5.2s">
+          <li class="hang__item" style="--r:-3deg;--t:-5deg;--i:4;--d:-5.2s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/studio-selfie.webp" alt="Ранель в студии звукозаписи" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/studio-selfie.webp" alt="Ранель в студии звукозаписи" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-          <li class="hang__item" style="--r:4deg;--s:1.0;--i:5;--d:-6.5s">
+          <li class="hang__item" style="--r:2.5deg;--t:4deg;--i:5;--d:-6.5s">
             <div class="hang__drop"><div class="hang__swing">
-              <span class="hang__pin" aria-hidden="true"></span>
-              <figure class="hang__photo"><img src="assets/about/store-selfie.webp" alt="Ранель в куртке перед зеркалом" width="720" height="960" loading="lazy" decoding="async"></figure>
+              <figure class="hang__photo"><img src="assets/about/store-selfie.webp" alt="Ранель в куртке перед зеркалом" width="720" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+              <img class="hang__tape" src="assets/tape.png" alt="" aria-hidden="true" draggable="false">
             </div></div>
           </li>
-        </ul>
+            </ul>
+          </div>
+        </div>
+        <button class="hang__nav hang__nav--prev" type="button" aria-label="Назад">‹</button>
+        <button class="hang__nav hang__nav--next" type="button" aria-label="Вперёд">›</button>
       </div>
     </section>
 

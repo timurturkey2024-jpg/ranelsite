@@ -174,9 +174,21 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   const up = () => { down = false; sc.classList.remove('drag'); };
   sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up);
 
-  layout();
-  addEventListener('load', layout);
-  new ResizeObserver(layout).observe(sc);
+  // старт с середины ленты: по центру экрана — средний кадр, по бокам выглядывают соседние
+  let centered = false;
+  function centerMiddle() {
+    if (centered || !sc.clientWidth) return;
+    const mid = items[Math.floor((items.length - 1) / 2)];
+    const r = mid.getBoundingClientRect(), s = sc.getBoundingClientRect();
+    const prevSnap = sc.style.scrollSnapType; sc.style.scrollSnapType = 'none';
+    sc.scrollLeft += (r.left + r.width / 2) - (s.left + s.width / 2);
+    sc.style.scrollSnapType = prevSnap;
+    if (sc.scrollLeft > 0) centered = true;
+    nav();
+  }
+  layout(); centerMiddle();
+  addEventListener('load', () => { layout(); centerMiddle(); });
+  new ResizeObserver(() => { layout(); centerMiddle(); }).observe(sc);
   new IntersectionObserver(([e], io) => {
     if (e.isIntersecting) { hang.classList.add('in'); io.disconnect(); }
   }, { threshold: 0.25 }).observe(hang);

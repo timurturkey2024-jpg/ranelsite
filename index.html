@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>РАНЕЛЬ — музыка, концерты</title>
+  <meta name="description" content="Официальный сайт артиста Ранель: музыка, концерты, соцсети.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="preload" href="assets/fonts/unbounded-900.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+
+    <!-- фон: мазки кистью и «звёзды» -->
+    <svg class="hero__bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="26"/>
+        </filter>
+        <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <!-- левый мазок -->
+      <path class="brush" filter="url(#rough)"
+        d="M-40 640 C 120 600, 160 420, 290 430 C 420 440, 380 620, 560 640"/>
+      <!-- правый мазок -->
+      <path class="brush" filter="url(#rough)"
+        d="M900 420 C 1030 330, 1110 330, 1200 450 C 1280 560, 1360 540, 1500 500"/>
+      <!-- звёзды -->
+      <path class="star" filter="url(#soft)"
+        d="M300 700 C 310 770, 330 790, 400 800 C 330 815, 312 840, 300 910 C 288 840, 270 815, 200 800 C 270 790, 290 770, 300 700Z"/>
+      <path class="star" filter="url(#soft)"
+        d="M1180 760 C 1188 810, 1204 826, 1250 832 C 1204 842, 1190 858, 1180 905 C 1170 858, 1156 842, 1110 832 C 1156 826, 1172 810, 1180 760Z"/>
+      <path class="star" filter="url(#soft)"
+        d="M1330 130 C 1336 160, 1346 170, 1376 174 C 1346 180, 1338 190, 1330 220 C 1322 190, 1314 180, 1284 174 C 1314 170, 1324 160, 1330 130Z"/>
+    </svg>
+
+    <!-- навигация -->
+    <nav class="nav" aria-label="Главное меню">
+      <ul class="nav__col nav__col--left">
+        <li><a href="#music">Музыка</a></li>
+        <li><a href="#concerts">Концерты</a></li>
+      </ul>
+      <ul class="nav__col nav__col--right">
+        <li><a href="#about">Об артисте</a></li>
+        <li><a href="#socials">Соцсети</a></li>
+      </ul>
+    </nav>
+
+    <!-- поляроид -->
+    <div class="stage">
+      <!-- мелом: чёрточки слева сверху -->
+      <svg class="chalk chalk--tl" viewBox="0 0 70 60" aria-hidden="true" data-depth="14">
+        <g filter="url(#chalk)">
+          <path d="M44 6 L62 14"/><path d="M26 24 L60 30"/><path d="M6 44 L36 42"/>
+        </g>
+      </svg>
+      <!-- мелом: чёрточки справа снизу -->
+      <svg class="chalk chalk--br" viewBox="0 0 70 60" aria-hidden="true" data-depth="-14">
+        <g filter="url(#chalk)">
+          <path d="M8 6 L30 12"/><path d="M12 26 L44 30"/><path d="M22 48 L46 40"/>
+        </g>
+      </svg>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
+      </svg>
+
+      <figure class="polaroid" id="polaroid">
+        <span class="tape tape--tr"></span>
+        <span class="tape tape--bl"></span>
+        <img src="assets/ranel.jpg" alt="Ранель" width="630" height="642">
+        <!-- сердечко от руки -->
+        <svg class="heart" viewBox="0 0 110 90" aria-hidden="true">
+          <path d="M4 82 C 24 84, 40 82, 52 76 C 22 56, 8 40, 16 24 C 24 10, 44 12, 52 30 C 60 10, 84 10, 92 28 C 98 44, 80 60, 52 76"/>
+        </svg>
+      </figure>
+    </div>
+
+    <h1 class="wordmark"><span>Ранель</span></h1>
+  </header>
+
+  <!-- ============ МУЗЫКА ============ -->
+  <main>
+    <section class="section" id="music">
+      <h2 class="section__title">Музыка</h2>
+      <!-- TODO: заменить заглушки на реальные треки (обложка, название, ссылка) -->
+      <ul class="cards">
+        <li class="card"><div class="card__cover">♪</div><h3>Название трека</h3><p>Скоро здесь появится релиз</p><a class="btn" href="#">Слушать</a></li>
+        <li class="card"><div class="card__cover">♪</div><h3>Название трека</h3><p>Скоро здесь появится релиз</p><a class="btn" href="#">Слушать</a></li>
+        <li class="card"><div class="card__cover">♪</div><h3>Название трека</h3><p>Скоро здесь появится релиз</p><a class="btn" href="#">Слушать</a></li>
+      </ul>
+    </section>
+
+    <!-- ============ КОНЦЕРТЫ ============ -->
+    <section class="section" id="concerts">
+      <h2 class="section__title">Концерты</h2>
+      <!-- TODO: добавить реальные даты выступлений -->
+      <ul class="events">
+        <li class="event"><time>00.00</time><span>Город · Площадка</span><a class="btn" href="#">Билеты</a></li>
+        <li class="event"><time>00.00</time><span>Город · Площадка</span><a class="btn" href="#">Билеты</a></li>
+      </ul>
+    </section>
+
+    <!-- ============ ОБ АРТИСТЕ ============ -->
+    <section class="section" id="about">
+      <h2 class="section__title">Об артисте</h2>
+      <!-- TODO: написать пару абзацев про Ранеля -->
+      <p class="about">Здесь будет рассказ про Ранеля: как начал петь, о чём его песни, что дальше.</p>
+    </section>
+
+    <!-- ============ СОЦСЕТИ ============ -->
+    <section class="section" id="socials">
+      <h2 class="section__title">Соцсети</h2>
+      <!-- TODO: подставить настоящие ссылки -->
+      <ul class="socials">
+        <li><a class="btn" href="#">VK</a></li>
+        <li><a class="btn" href="#">Telegram</a></li>
+        <li><a class="btn" href="#">YouTube</a></li>
+        <li><a class="btn" href="#">Яндекс Музыка</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year">2026</span> Ранель</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

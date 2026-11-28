@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}
 .event time{font-weight:900;font-size:20px}
 .event span{color:var(--muted);font-size:14px}
 .about{max-width:60ch;font-size:clamp(15px,1.6vw,18px);color:#cfcbc2}
-.socials{display:flex;flex-wrap:wrap;gap:12px}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(26px,3.4vw,34px) 20px;padding-top:34px}
 .btn{display:inline-block;align-self:flex-start;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;
   font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transition:background .2s,color .2s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:#0b0b0b;outline:none}
@@ -259,3 +259,45 @@ main{padding-bottom:clamp(64px,10vw,120px)}
 /* верх фона ниже первого экрана полностью растворяется в цвет страницы — без ступеньки */
 main::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(180px,26vw,300px);z-index:0;pointer-events:none;
   background:linear-gradient(#0b0b0b,rgba(11,11,11,.7) 40%,rgba(11,11,11,0))}
+
+/* ================= СОЦСЕТИ: карточки с «выпрыгивающей» аватаркой ================= */
+.soc{position:relative;display:flex;align-items:center;gap:14px;min-height:92px;padding:18px 20px;
+  background:#141414;border:1px solid #262626;border-radius:8px;
+  transition:border-color .35s,background .35s}
+.soc__avatar{flex:0 0 auto;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#222;
+  border:2px solid #f1eee7;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.soc__avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.soc__text{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.soc__net{font-weight:900;font-size:clamp(15px,1.6vw,18px);letter-spacing:-.02em;text-transform:uppercase}
+.soc__name{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soc__arrow{font-size:20px;line-height:1;color:var(--muted);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.soc__star{display:none}
+
+/* ПК: аватарка спрятана за верхним краем и выпрыгивает при наведении */
+@media (hover:hover) and (pointer:fine){
+  .soc{padding-left:22px}
+  .soc__avatar{position:absolute;right:56px;top:-30px;width:68px;height:68px;z-index:2;
+    opacity:0;transform:translateY(26px) scale(.45) rotate(-24deg);transform-origin:50% 100%;
+    transition:transform .55s cubic-bezier(.34,1.7,.5,1),opacity .2s;pointer-events:none}
+  .soc__star{display:block;position:absolute;z-index:1;right:34px;top:-44px;width:34px;height:auto;opacity:0;
+    transform:scale(.2) rotate(-40deg);transition:transform .6s .08s cubic-bezier(.34,1.7,.5,1),opacity .25s .05s;pointer-events:none}
+  /* название раскрывается: подчёркивание выезжает, текст светлеет */
+  .soc__name{position:relative;transition:color .3s,letter-spacing .45s cubic-bezier(.2,.8,.2,1)}
+  .soc__net{position:relative;width:max-content}
+  .soc__net::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .soc:hover,.soc:focus-visible{border-color:rgba(241,238,231,.55);background:#191919;outline:none}
+  .soc:hover .soc__avatar,.soc:focus-visible .soc__avatar{opacity:1;transform:translateY(0) scale(1) rotate(-7deg)}
+  .soc:hover .soc__star,.soc:focus-visible .soc__star{opacity:.9;transform:scale(1) rotate(14deg)}
+  .soc:hover .soc__net::after,.soc:focus-visible .soc__net::after{transform:scaleX(1)}
+  .soc:hover .soc__name,.soc:focus-visible .soc__name{color:var(--ink);letter-spacing:.03em}
+  .soc:hover .soc__arrow,.soc:focus-visible .soc__arrow{transform:translate(3px,-3px);color:var(--ink)}
+}
+/* телефон/тач: нет наведения — аватарка всегда слева в карточке */
+@media (hover:none),(pointer:coarse){
+  .soc:active{border-color:rgba(241,238,231,.55);background:#191919}
+  .soc:active .soc__arrow{transform:translate(3px,-3px);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  .soc,.soc__avatar,.soc__star,.soc__name,.soc__net::after,.soc__arrow{transition:none!important}
+}

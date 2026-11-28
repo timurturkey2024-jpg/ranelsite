@@ -181,3 +181,32 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     if (e.isIntersecting) { hang.classList.add('in'); io.disconnect(); }
   }, { threshold: 0.25 }).observe(hang);
 })();
+
+// ---------- Ленты (треки, концерты): стрелки и перетаскивание мышью ----------
+document.querySelectorAll('.rail').forEach((rail) => {
+  const tr = rail.querySelector('.rail__track');
+  const prev = rail.querySelector('.rail__nav--prev'), next = rail.querySelector('.rail__nav--next');
+  const upd = () => {
+    if (!prev) return;
+    const max = tr.scrollWidth - tr.clientWidth;
+    prev.disabled = tr.scrollLeft < 8; next.disabled = tr.scrollLeft > max - 8;
+  };
+  const step = () => (tr.firstElementChild?.offsetWidth || 260) + 20;
+  prev?.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+  tr.addEventListener('scroll', upd, { passive: true });
+  new ResizeObserver(upd).observe(tr);
+  let down = false, moved = false, x0 = 0, s0 = 0;
+  tr.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return;
+    down = true; moved = false; x0 = e.clientX; s0 = tr.scrollLeft;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    if (Math.abs(e.clientX - x0) > 4) { moved = true; tr.classList.add('drag'); }
+    if (moved) tr.scrollLeft = s0 - (e.clientX - x0);
+  });
+  addEventListener('pointerup', () => { if (down) { down = false; tr.classList.remove('drag'); } });
+  tr.querySelectorAll('img').forEach((i) => i.setAttribute('draggable', 'false'));
+  upd();
+});

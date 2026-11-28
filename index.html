@@ -93,18 +93,24 @@
     <img class="deco deco--star deco--s4" src="assets/star.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <section class="section" id="music">
       <h2 class="section__title">Музыка</h2>
-      <ul class="cards">
+      <!-- треки: самый свежий — первым; новые добавлять в начало списка -->
+      <div class="rail">
+        <ul class="cards rail__track">
+        <li class="card">
+          <img class="card__cover" src="assets/covers/letniy-vaib.jpg" alt="Обложка трека «Летний вайб» — Ранель" width="1079" height="1079" loading="lazy" decoding="async">
+          <span class="card__badge">Новый трек</span>
+          <h3>Летний вайб</h3><p>Ранель</p>
+          <a class="btn" href="https://bnd.lc/letnyvibe" target="_blank" rel="noopener">Слушать</a>
+        </li>
         <li class="card">
           <img class="card__cover" src="assets/covers/obnimi.jpg" alt="Обложка трека «Обними» — Ранель" width="1199" height="1199" loading="lazy" decoding="async">
           <h3>Обними</h3><p>Ранель</p>
           <a class="btn" href="https://zvonko.link/1DADBED" target="_blank" rel="noopener">Слушать</a>
         </li>
-        <li class="card">
-          <img class="card__cover" src="assets/covers/letniy-vaib.jpg" alt="Обложка трека «Летний вайб» — Ранель" width="1079" height="1079" loading="lazy" decoding="async">
-          <h3>Летний вайб</h3><p>Ранель</p>
-          <a class="btn" href="https://bnd.lc/letnyvibe" target="_blank" rel="noopener">Слушать</a>
-        </li>
-      </ul>
+        </ul>
+        <button class="rail__nav rail__nav--prev" type="button" aria-label="Назад">‹</button>
+        <button class="rail__nav rail__nav--next" type="button" aria-label="Вперёд">›</button>
+      </div>
     </section>
 
     <!-- ============ КОНЦЕРТЫ ============ -->
@@ -112,18 +118,22 @@
       <h2 class="section__title">Концерты</h2>
       <p class="section__sub">Прошедшие выступления</p>
       <!-- TODO: когда появятся даты ближайших концертов — добавить блок «Ближайшие» -->
-      <ul class="shots">
-        <li class="shot">
-          <img src="assets/concerts/den-muzyki.webp" alt="Ранель выступает на крыше «Крыша мира» в День музыки" width="853" height="1066" loading="lazy" decoding="async">
-          <p class="shot__title">День музыки</p>
-          <p class="shot__meta">Крыша мира</p>
-        </li>
-        <li class="shot">
-          <img src="assets/concerts/yudino.webp" alt="Выступление Ранеля в Юдино, на площади много зрителей" width="743" height="929" loading="lazy" decoding="async">
-          <p class="shot__title">Юдино</p>
-          <p class="shot__meta">Выступление</p>
-        </li>
-      </ul>
+      <div class="rail">
+        <ul class="shots rail__track">
+          <li class="shot">
+            <img src="assets/concerts/den-muzyki.webp" alt="Ранель выступает на крыше «Крыша мира» в День музыки" width="853" height="1066" loading="lazy" decoding="async">
+            <p class="shot__title">День музыки</p>
+            <p class="shot__meta">Крыша мира</p>
+          </li>
+          <li class="shot">
+            <img src="assets/concerts/yudino.webp" alt="Выступление Ранеля в Юдино, на площади много зрителей" width="743" height="929" loading="lazy" decoding="async">
+            <p class="shot__title">Юдино</p>
+            <p class="shot__meta">Выступление</p>
+          </li>
+        </ul>
+        <button class="rail__nav rail__nav--prev" type="button" aria-label="Назад">‹</button>
+        <button class="rail__nav rail__nav--next" type="button" aria-label="Вперёд">›</button>
+      </div>
     </section>
 
     <!-- ============ ОБ АРТИСТЕ ============ -->

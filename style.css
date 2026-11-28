@@ -301,3 +301,35 @@ main::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(180px
 @media (prefers-reduced-motion:reduce){
   .soc,.soc__avatar,.soc__star,.soc__name,.soc__net::after,.soc__arrow{transition:none!important}
 }
+
+/* ================= ОБ АРТИСТЕ: кадры на бечёвке ================= */
+.hang{--sagmax:50px;position:relative;margin-top:clamp(44px,7vw,84px);padding-bottom:calc(var(--sagmax) + 30px)}
+.hang__string{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.hang__string .twine{fill:none;stroke:#cdbd9a;stroke-width:2.2;stroke-linecap:round}
+.hang__string .twine--twist{stroke:#6f6450;stroke-width:1.2;stroke-dasharray:2.5 3.5;opacity:.85}
+.hang__string .nail{fill:#8d8f93;stroke:#2a2a2c;stroke-width:1}
+.hang__list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(10px,2.4vw,28px);row-gap:calc(var(--sagmax) + clamp(34px,5vw,60px));position:relative;z-index:2}
+.hang__item{--sag:0px;display:flex;justify-content:center;padding-top:8px;transform:translateY(var(--sag))}
+.hang__drop{width:calc(var(--s,1) * 88%);transform-origin:50% 0}
+.hang__swing{position:relative;transform-origin:50% 10px;transform:rotate(var(--r))}
+.hang__photo{margin:0;background:#efece4;padding:clamp(5px,.9vw,9px);box-shadow:0 18px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.45)}
+.hang__photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#1d1d1d}
+/* прищепка */
+.hang__pin{position:absolute;z-index:3;left:50%;top:-12px;width:15px;height:42px;margin-left:-7px;border-radius:4px 4px 6px 6px;
+  background:linear-gradient(90deg,#a9803f,#d9b16f 42%,#b88a4c 60%,#94692f);box-shadow:0 3px 5px rgba(0,0,0,.5)}
+.hang__pin::before{content:"";position:absolute;left:50%;top:15px;width:2px;height:24px;margin-left:-1px;background:rgba(0,0,0,.38)}
+.hang__pin::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:13px;height:5px;border-radius:2px;background:linear-gradient(#b9bcc1,#6d7075)}
+
+/* появление один раз при показе + лёгкое покачивание */
+@media (prefers-reduced-motion:no-preference){
+  .hang:not(.in) .hang__drop{opacity:0;transform:translateY(-22px) rotate(-7deg) scale(.96)}
+  .hang.in .hang__drop{opacity:1;transition:transform 1s cubic-bezier(.34,1.45,.5,1),opacity .6s;transition-delay:calc(var(--i) * .13s)}
+  .hang.in .hang__swing{animation:sway 7s ease-in-out infinite alternate;animation-delay:var(--d)}
+  @keyframes sway{from{transform:rotate(calc(var(--r) - 1.1deg))}to{transform:rotate(calc(var(--r) + 1.1deg))}}
+}
+@media (max-width:700px){
+  .hang__list{grid-template-columns:repeat(2,1fr)}
+  .hang__item{padding-top:6px}
+  .hang__pin{width:12px;height:34px;margin-left:-6px;top:-10px}
+  .hang__pin::before{top:12px;height:19px}.hang__pin::after{top:10px;height:4px}
+}

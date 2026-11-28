@@ -127,3 +127,50 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   // повернули телефон / расширили окно — закрываем
   matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', () => set(false));
 })();
+
+// ---------- Кадры на бечёвке: рисуем провисающую нить по рядам, вешаем фото на неё ----------
+(() => {
+  const hang = document.getElementById('hang');
+  if (!hang) return;
+  const svg = hang.querySelector('.hang__string');
+  const items = [...hang.querySelectorAll('.hang__item')];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function layout() {
+    const W = hang.clientWidth;
+    if (!W) return;
+    const sagMax = Math.round(Math.min(Math.max(W * 0.06, 34), 74));
+    hang.style.setProperty('--sagmax', sagMax + 'px');
+    items.forEach((it) => it.style.setProperty('--sag', '0px'));
+    // ряды по offsetTop (translateY на него не влияет)
+    const rows = new Map();
+    items.forEach((it) => {
+      const k = it.offsetTop;
+      if (!rows.has(k)) rows.set(k, []);
+      rows.get(k).push(it);
+    });
+    const listTop = hang.querySelector('.hang__list').offsetTop;
+    let out = '';
+    rows.forEach((row, top) => {
+      const y0 = listTop + top + 8 + 4;                       // точка крепления: верх прищепки
+      const s = sagMax;
+      row.forEach((it) => {
+        const cx = it.offsetLeft + it.offsetWidth / 2, t = cx / W;
+        it.style.setProperty('--sag', (4 * s * t * (1 - t)).toFixed(1) + 'px');   // парабола: фото сидит на нити
+      });
+      const d = `M0 ${y0} Q ${W / 2} ${y0 + 2 * s} ${W} ${y0}`;
+      out += `<path class="twine" d="${d}"/><path class="twine twine--twist" d="${d}"/>`
+           + `<circle class="nail" cx="1" cy="${y0}" r="3.6"/><circle class="nail" cx="${W - 1}" cy="${y0}" r="3.6"/>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${hang.clientHeight}`);
+    svg.innerHTML = out;
+  }
+
+  layout();
+  addEventListener('load', layout);
+  new ResizeObserver(layout).observe(hang);
+  // покажем (один раз), когда доскроллили
+  new IntersectionObserver(([e], io) => {
+    if (e.isIntersecting) { hang.classList.add('in'); io.disconnect(); }
+  }, { threshold: 0.2 }).observe(hang);
+})();

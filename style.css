@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}
 
 /* телефон / портретная ориентация */
 @media (max-aspect-ratio:1/1){
-  .hero{--W:min(104vw,56svh);--cy:47%}
+  .hero{--W:min(110vw,60svh);--cy:41%}
   .nav{padding:7svh var(--gutter) 0}
   .nav a{font-size:clamp(11px,3.4vw,16px)}
   .wordmark{bottom:auto;top:calc(var(--cy) + var(--W) * .44 + 2.5svh)}
@@ -125,7 +125,7 @@ a{color:inherit;text-decoration:none}
 }
 
 /* ================= МОБИЛЬНОЕ МЕНЮ ================= */
-.menu-btn,.mmenu{display:none}
+.menu-btn,.mmenu,.scroll-hint{display:none}
 
 @media (max-aspect-ratio:1/1){
   .nav{display:none}                       /* вместо двух колонок по углам */
@@ -149,8 +149,8 @@ a{color:inherit;text-decoration:none}
   .menu-open .menu-btn__icon i:last-child{top:4px;transform:rotate(-45deg)}
 
   .mmenu{
-    display:flex;flex-direction:column;justify-content:center;
-    position:fixed;inset:0;z-index:50;padding:12svh 24px 6svh;
+    display:flex;flex-direction:column;justify-content:space-between;
+    position:fixed;inset:0;z-index:50;padding:9svh 24px max(3svh,18px);
     background:linear-gradient(rgba(8,8,8,.55),rgba(8,8,8,.86)),#0b0b0b url(assets/bg.webp) center/cover;
     visibility:hidden;clip-path:circle(0 at calc(100% - 64px) 36px);
     transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s;
@@ -177,13 +177,34 @@ a{color:inherit;text-decoration:none}
   .menu-open .mmenu__list li:nth-child(3) a{transition-delay:.44s}
   .menu-open .mmenu__list li:nth-child(4) a{transition-delay:.52s}
 
-  .mmenu__chalk{position:absolute;right:22px;bottom:10svh;width:86px;height:auto;opacity:0;transform:rotate(180deg);
-    transition:opacity .5s .7s;pointer-events:none}
-  .menu-open .mmenu__chalk{opacity:1}
-  .mmenu__name{position:absolute;left:24px;bottom:5svh;margin:0;font:700 11px/1 var(--font);letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .5s .7s}
-  .menu-open .mmenu__name{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   .mmenu,.mmenu__list a,.mmenu__chalk,.mmenu__name,.menu-btn__icon i{transition:none!important}
+}
+
+@media (max-aspect-ratio:1/1){
+  /* верх панели: наклонный поляроид со скотчем */
+  .mmenu__top{position:relative;flex:0 0 auto;height:min(31svh,62vw);display:flex;justify-content:center;
+    opacity:0;transform:translateY(-14px) rotate(-3deg);transition:opacity .6s .15s,transform .8s .15s cubic-bezier(.2,.8,.2,1)}
+  .menu-open .mmenu__top{opacity:1;transform:none}
+  .mmenu__polaroid{height:calc(100% * 1.28);width:auto;margin-top:-9%;user-select:none;pointer-events:none}
+  .mmenu__tape{position:absolute;width:30%;left:57%;top:5%;transform:rotate(38deg);
+    filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35));pointer-events:none}
+  .mmenu__chalk{position:absolute;width:60px;height:auto;left:10%;top:22%;pointer-events:none}
+  .mmenu__list{margin:2svh 0}
+  .mmenu__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;
+    font:700 11px/1.2 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    opacity:0;transition:opacity .5s .7s}
+  .mmenu__foot a{letter-spacing:.06em;text-transform:none;font-weight:500}
+  .menu-open .mmenu__foot{opacity:1}
+
+  /* подсказка «листай» внизу первого экрана */
+  .scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;
+    position:absolute;z-index:4;left:50%;bottom:max(3.2svh,16px);transform:translateX(-50%);
+    font:700 11px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .scroll-hint i{width:1.5px;height:30px;background:linear-gradient(var(--ink),transparent);transform-origin:top}
+}
+@media (max-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
+  .scroll-hint i{animation:hint 2s ease-in-out infinite}
+  @keyframes hint{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 }

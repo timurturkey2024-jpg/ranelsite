@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none}
 /* мел */
 .chalk{position:absolute;width:14%;height:auto;transition:transform .15s linear;pointer-events:none}
 .chalk--tl{left:1%;top:10.5%}
-.chalk--br{left:82.5%;top:72.5%;transform:scaleX(-1) rotate(8deg)}
+.chalk--br{left:82.5%;top:72.5%;transform:rotate(180deg)}   /* зеркально верхней: поворот на 180° */
 
 /* имя */
 .wordmark{

@@ -53,7 +53,7 @@ def check(path):
 if __name__ == '__main__':
     if sys.argv[1] == '--check': check(sys.argv[2]); sys.exit()
     src, dst = sys.argv[1], sys.argv[2]
-    text = sys.argv[3] if len(sys.argv) > 3 else 'ПРЕВЬЮ · ДИЗАЙН ЗАЩИЩЁН · НЕ ДЛЯ ИСПОЛЬЗОВАНИЯ БЕЗ ОПЛАТЫ'
+    text = sys.argv[3] if len(sys.argv) > 3 else 'ПРЕВЬЮ · ДИЗАЙН © MILKII_WAYY · НЕ ДЛЯ ИСПОЛЬЗОВАНИЯ БЕЗ ОПЛАТЫ'
     os.makedirs(dst, exist_ok=True)
     date = datetime.date.today().isoformat()
     for f in sorted(os.listdir(src)):
@@ -61,10 +61,10 @@ if __name__ == '__main__':
         im = Image.open(os.path.join(src, f)).convert('RGB')
         code = hashlib.sha1(f'{f}{date}'.encode()).hexdigest()[:10].upper()
         im = visible(im, text)
-        im = hidden(im, f'Ranel site design preview | {date} | {code} | unpaid preview, all rights reserved by the designer'.encode())
+        im = hidden(im, f'Ranel site design preview | {date} | {code} | unpaid preview, all rights reserved by milkii_wayy'.encode())
         meta = PngImagePlugin.PngInfo()
-        meta.add_text('Author', 'Designer of the Ranel website')
-        meta.add_text('Copyright', f'© {date[:4]} designer. Preview only, not for use without payment. ID {code}')
+        meta.add_text('Author', 'milkii_wayy')
+        meta.add_text('Copyright', f'© {date[:4]} milkii_wayy. Preview only, not for use without payment. ID {code}')
         meta.add_text('Comment', f'Preview ID {code}')
         im.save(os.path.join(dst, f), pnginfo=meta, optimize=True)
         print(f, code)

@@ -46,6 +46,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   function play() {
     cancelAnimationFrame(raf);
     const my = ++token;
+    running = true;
     specks.splice(0).forEach((s) => s.c.remove());
     svg.classList.add('is-wet');
     hide();
@@ -82,21 +83,30 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         s.c.style.opacity = ((1 - age) * .55).toFixed(2);
       }
       if (t < total + 100 || specks.length) raf = requestAnimationFrame(frame);
-      if (t >= total) svg.classList.remove('is-wet'); // чернила высыхают
+      if (t >= total) { svg.classList.remove('is-wet'); running = false; } // чернила высыхают
     }
     raf = requestAnimationFrame(frame);
   }
 
   hide();
-  setTimeout(play, 1300); // после появления поляроида
 
-  // повтор: клик по поляроиду или когда снова прокрутили к шапке
-  document.querySelector('.polaroid')?.addEventListener('click', play);
-  let seen = true;
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !seen) play();
-    seen = e.isIntersecting;
+  // Первый запуск — один раз, когда сердечко реально на экране (и поляроид уже появился).
+  // Если пользователь успел прокрутить вниз — ждём, пока вернётся. Повторов при скролле нет.
+  let started = false, running = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    setTimeout(() => play(), Math.max(0, 1300 - performance.now()));
+  };
+  new IntersectionObserver(([e], io) => {
+    if (e.isIntersecting) { start(); io.disconnect(); }
   }, { threshold: 0.6 }).observe(svg);
+
+  // Повтор — только по клику/тапу на поляроид, и не раньше чем закончится текущее рисование
+  const polaroid = document.querySelector('.polaroid');
+  if (polaroid) {
+    polaroid.addEventListener('click', () => { if (started && !running) play(); });
+  }
 })();
 
 // ---------- Мобильное меню ----------

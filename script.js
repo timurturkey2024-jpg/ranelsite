@@ -210,3 +210,16 @@ document.querySelectorAll('.rail').forEach((rail) => {
   tr.querySelectorAll('img').forEach((i) => i.setAttribute('draggable', 'false'));
   upd();
 });
+
+// ПК: если карточек больше 3 — показываем первый ряд и кнопку «Показать все»
+document.querySelectorAll('.rail').forEach((rail) => {
+  const n = rail.querySelectorAll('.rail__track > li').length, btn = rail.querySelector('.rail__more');
+  if (!btn || n <= 3) return;
+  rail.classList.add('many'); btn.hidden = false;
+  btn.textContent = `Показать все · ${n}`;
+  btn.addEventListener('click', () => {
+    const open = rail.classList.toggle('open');
+    btn.textContent = open ? 'Свернуть' : `Показать все · ${n}`;
+    if (!open) rail.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+});
